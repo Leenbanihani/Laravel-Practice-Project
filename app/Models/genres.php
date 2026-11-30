@@ -5,7 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class genres extends Model
-{
+{ 
+    //id, name (unique), slug (unique), timestamps
+    protected $fillable = ['name', 'slug'];
+    protected $guarded =['id'];
       function books()
     {
         return $this->belongsToMany(books::class);

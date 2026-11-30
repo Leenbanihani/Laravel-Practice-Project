@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('genre_id')->constrained('genres')->cascadeOnDelete();
             $table->unique(['book_id', 'genre_id']);
             $table->timestamps();
+            
         });
     }
 
