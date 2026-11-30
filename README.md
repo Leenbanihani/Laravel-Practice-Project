@@ -1,112 +1,82 @@
-# BookShelf
-
-A Laravel-based book management application built to practice database design, Eloquent relationships, migrations, UUIDs, and CRUD operations.
-
-## Features
-
-- Manage authors and their books.
-- Organize books by genres.
-- Support multiple genres for each book.
-- Add and manage book reviews.
-- Use UUIDs as primary keys for books.
-- Apply database constraints and delete rules to maintain data integrity.
-
-## Technologies Used
-
-- PHP
-- Laravel
-- SQLite
-- Eloquent ORM
-- Git & GitHub
-
-## Database Structure
-
-The application uses five database tables:
-
-| Table | Description |
-|---|---|
-| `authors` | Stores author information. |
-| `books` | Stores book details and author references. |
-| `genres` | Stores book genres. |
-| `book_genre` | Pivot table connecting books and genres. |
-| `reviews` | Stores reviews associated with books. |
-
-### Relationships
-
-| Relationship | Model A | Model B |
-|---|---|---|
-| One-to-Many | `Author::books()` – `hasMany` | `Book::author()` – `belongsTo` |
-| Many-to-Many | `Book::genres()` – `belongsToMany` | `Genre::books()` – `belongsToMany` |
-| One-to-Many | `Book::reviews()` – `hasMany` | `Review::book()` – `belongsTo` |
-
-## Delete Rules
-
-- **Authors – Restrict:** Prevents deleting an author while books are still associated with them, preserving data integrity.
-- **Reviews – Cascade:** Reviews are automatically deleted when their associated book is deleted.
-- **Book Genres – Cascade:** Pivot table records are automatically deleted when their associated book or genre is deleted.
-
 ## Installation & Setup
 
-1. Clone the repository:
+Follow these steps to run BookShelf locally after cloning the repository.
 
-   ```bash
-   git clone https://github.com/Leenbanihani/Laravel-Practice-Project.git
-   ```
+### 1. Clone the repository
 
-2. Navigate to the project directory:
+```bash
+git clone https://github.com/Leenbanihani/Laravel-Practice-Project.git
+cd Laravel-Practice-Project
+```
 
-   ```bash
-   cd Laravel-Practice-Project
-   ```
+### 2. Install PHP dependencies
 
-3. Install PHP dependencies:
+```bash
+composer install
+```
 
-   ```bash
-   composer install
-   ```
+### 3. Create the environment file
 
-4. Create your environment file:
+```bash
+cp .env.example .env
+```
 
-   ```bash
-   cp .env.example .env
-   ```
+On Windows PowerShell:
 
-   On Windows PowerShell, you can use:
+```powershell
+Copy-Item .env.example .env
+```
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+### 4. Generate the application key
 
-5. Generate the application key:
+```bash
+php artisan key:generate
+```
 
-   ```bash
-   php artisan key:generate
-   ```
+### 5. Configure the database
 
-6. Configure your database in `.env`:
+Update your `.env` file with the following SQLite configuration:
 
-   ```env
-   DB_CONNECTION=sqlite
-   ```
+```env
+DB_CONNECTION=sqlite
+```
 
-   Make sure the SQLite database file exists at `database/database.sqlite`.
+Make sure the SQLite database file exists at:
 
-7. Run database migrations:
+```text
+database/database.sqlite
+```
 
-   ```bash
-   php artisan migrate
-   ```
+### 6. Run migrations and seed the database
 
-8. Start the Laravel development server:
+```bash
+php artisan migrate:fresh --seed
+```
 
-   ```bash
-   php artisan serve
-   ```
+This command recreates the database tables and runs the seeders.
 
-9. Open the application:
+**Warning:** This deletes existing database tables and data before recreating them.
 
-   http://127.0.0.1:8000
+### 7. Install frontend dependencies
 
-## License
+```bash
+npm install
+```
 
-This project is built for learning and practice purposes.
+### 8. Run the frontend development server
+
+```bash
+npm run dev
+```
+
+### 9. Run the Laravel server
+
+Open another terminal in the project directory and run:
+
+```bash
+php artisan serve
+```
+
+Open the application at:
+
+http://127.0.0.1:8000
