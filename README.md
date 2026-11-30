@@ -80,3 +80,8 @@ php artisan serve
 Open the application at:
 
 http://127.0.0.1:8000
+
+## Delete Rules
+
+- **Authors – Restrict:** Prevents deleting an author while books are still associated with them, ensuring that books do not reference a non-existent author.
+- **Reviews – Cascade:** Automatically deletes all reviews associated with a book when that book is deleted, preventing orphaned records.
