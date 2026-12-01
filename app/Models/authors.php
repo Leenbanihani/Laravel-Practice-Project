@@ -12,6 +12,6 @@ class authors extends Model
     protected $guarded =['id'];
     function books(){
         
-        return $this->hasMany(books::class);
+        return $this->hasMany(books::class,'author_id');
     }
 }

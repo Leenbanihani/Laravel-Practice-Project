@@ -16,8 +16,7 @@ return new class extends Migration
             $table->foreignUuid('book_id')->constrained('books')->cascadeOnDelete();
             $table->string('reviewer_name');
            $table->unsignedTinyInteger('rating');
-           $table->unsignedTinyInteger('rating');
-          $table->check('rating >= 1 AND rating <= 5');
+         
             $table->text('comment');
             $table->timestamps();
 

@@ -10,6 +10,6 @@ class reviews extends Model
     protected $fillable = [ 'book_id', 'reviewer_name', 'rating', 'comment'];
     protected $guarded = ['id'];
    function books(){
-        return $this->belongsTo(books::class);
+        return $this->belongsTo(books::class, 'book_id');
     }
 }

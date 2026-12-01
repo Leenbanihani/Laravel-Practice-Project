@@ -11,6 +11,6 @@ class genres extends Model
     protected $guarded =['id'];
       function books()
     {
-        return $this->belongsToMany(books::class);
+        return $this->belongsToMany(books::class, 'book_genres', 'genre_id', 'book_id');
     }
 }
