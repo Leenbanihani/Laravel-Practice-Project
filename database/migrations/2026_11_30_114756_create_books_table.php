@@ -13,7 +13,7 @@ return new class extends Migration
     { //id as UUID, author_id, title, slug (unique), description (text, nullable),
     // pages, price (decimal 6,2), published_year, is_available (default true), timestamps
         Schema::create('books', function (Blueprint $table) {
-            $table->uuid('id');
+            $table->uuid('id')->primary();
             $table->foreignId('author_id')->constrained('authors')->restrictOnDelete();
             $table->string('title');
             $table->string('slug')->unique();

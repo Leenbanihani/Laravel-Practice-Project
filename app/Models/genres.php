@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class genres extends Model
-{ 
+{ protected $table = 'genres';
     //id, name (unique), slug (unique), timestamps
     protected $fillable = ['name', 'slug'];
     protected $guarded =['id'];

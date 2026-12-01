@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class authors extends Model
 //id, name, country (nullable), bio (text, nullable), timestamps
-{   protected $fillable = ['name', 'country', 'bio']; 
+
+{   protected $table = 'authors';
+    protected $fillable = ['name', 'country', 'bio']; 
     protected $guarded =['id'];
     function books(){
         

@@ -12,10 +12,23 @@ class books extends Model
 
 
 use HasUuids; 
+protected $table = 'books';
+protected $primaryKey = 'id';
+
+    /**
+     * The "type" of the primary key ID.
+     *
+     * @var string
+     */
+    protected $keyType = 'string';
+
+   
+    public $incrementing = false;
  protected $fillable = ['author_id', 'title', 'description', 'pages', 'price', 'published_year', 'is_available'];
  protected $guarded =['id'];
 
 function authors(){
+
         return $this->belongsTo(authors::class);
     }
     function reviews(){
