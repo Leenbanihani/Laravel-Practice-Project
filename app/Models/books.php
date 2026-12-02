@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
@@ -12,6 +13,8 @@ class books extends Model
 
 
 use HasUuids; 
+use hasfactory;
+
 protected $table = 'books';
 
 protected $primaryKey = 'id';
@@ -27,13 +30,16 @@ protected $primaryKey = 'id';
     public $incrementing = false;
  protected $fillable = ['author_id', 'title', 'slug', 'description', 'pages', 'price', 'published_year', 'is_available'];
  protected $guarded =['id'];
-
+public static function newFactory()
+{
+    return \Database\Factories\BookFactory::new();
+}
 function authors(){
 
         return $this->belongsTo(authors::class, 'author_id');
     }
     function reviews(){
-        return $this->hasMany(reviews::class);
+        return $this->hasMany(reviews::class, 'book_id');
     }
     function genres()
     {
