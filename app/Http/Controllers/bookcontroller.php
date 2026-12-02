@@ -33,9 +33,10 @@ function show( string $id)
 
 function author(string $id)
 {
-    $author = authors::with('books')->findOrFail($id);
+    $author = authors::with('books')->findOrFail($id) ;
+    $books=$author->books()->paginate(9);
 
-    return view('authors.show', compact('author'));
+    return view('authors.show', compact('author', 'books'));
 }
 
 

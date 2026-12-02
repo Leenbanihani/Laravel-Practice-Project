@@ -1,9 +1,10 @@
 <x-layout>
-    <x-slot:title>
-        Authors | BookShelf
-    </x-slot:title>
+    <h1>Our Authors</h1>
 
-    <h1 class="text-3xl font-bold">
-        Welcome to Authors
-    </h1>
+    @foreach ($authors as $author)
+        <div>
+            <h2>{{ $author->name }}</h2>
+            <p>Books: {{ $author->books_count }}</p>
+        </div>
+    @endforeach
 </x-layout>

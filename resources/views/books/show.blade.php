@@ -21,7 +21,10 @@
 <h2>Genres</h2>
 
 @foreach ($book->genres as $genre)
-    <span>{{ $genre->name }}</span>
+    <a href="/genres/{{ $genre->id }}"
+       class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
+        {{ $genre->name }}
+    </a>
 @endforeach
 <h2>Reviews</h2>
 
@@ -47,15 +50,5 @@
     Average Rating:
     {{ number_format($book->reviews->avg('rating'), 1) }}
 </p>
-<h2>More books by this author</h2>
 
-@forelse ($otherBooks as $otherBook)
-    <div>
-        <a href="/books/{{ $otherBook->id }}">
-            {{ $otherBook->title }}
-        </a>
-    </div>
-@empty
-    <p>No other books by this author.</p>
-@endforelse
 </x-layout>
