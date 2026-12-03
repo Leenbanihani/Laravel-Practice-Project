@@ -4,7 +4,10 @@
     <x-slot:title>
         Books | BookShelf
     </x-slot:title>
-
+<a href="/books?available=1"
+   class="inline-block mb-6 bg-green-100 text-green-700 px-4 py-2 rounded-lg">
+    Show available only
+</a>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 @forelse ($books as $book)
 
@@ -51,7 +54,7 @@
     </div>
 
     <div class="mt-8">
-        {{ $books->links() }}
+      {{ $books->appends(request()->query())->links() }}
     </div>
 
 </x-layout>

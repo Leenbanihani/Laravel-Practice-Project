@@ -8,11 +8,15 @@ use App\Models\authors;
 
  class bookcontroller extends Controller
 {
- function index()
+function index()
 {
-    $books = books::with(['authors', 'genres'])
-        ->latest()
-        ->paginate(12);
+    $query = books::with(['authors', 'genres']);
+
+    if (request('available')) {
+        $query->where('is_available', true);
+    }
+
+    $books = $query->latest()->paginate(12);
 
     return view('books', compact('books'));
 }
