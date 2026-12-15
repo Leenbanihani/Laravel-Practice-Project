@@ -19,37 +19,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-       /* User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);*/
-        $this->call([
-            GenreSeeder::class,
-        ]);
-          $genres = genres::factory(5)->create();
-        
-          for ($i = 0; $i < 8; $i++) {
-            authors::factory()
-                ->has(
-                    books::factory()
-                        ->count(rand(3, 6))                       // 3 to 6 books per author
-                        ->afterCreating(function (books $book) use ($genres) {
-                            // 1 to 3 random genres
-                            $book->genres()->attach(
-                                $genres->random(rand(1, 3))->pluck('id')
-                            );
-
-                            // 0 to 5 reviews
-                            reviews::factory()
-                                ->count(rand(0, 5))
-                                ->for($book)
-                                ->create();
-                        }),
-                    'books'                                        // relationship name on Author
-                )
-                ->create();
+        if (! User::where('email', 'test@example.com')->exists()) {
+            User::factory()->create(['name' => 'Test User', 'email' => 'test@example.com']);
         }
+
+        $this->call(GenreSeeder::class);
+        $genres = genres::all();
+
+        if (books::exists()) {
+            return;
+        }
+
+        authors::factory()->count(8)->create()->each(function (authors $author) use ($genres) {
+            $books = books::factory()->count(rand(3, 6))->create(['author_id' => $author->id]);
+            foreach ($books as $book) {
+                $book->genres()->attach($genres->random(rand(1, 3))->modelKeys());
+                reviews::factory()->count(rand(0, 5))->create(['book_id' => $book->id]);
+            }
+        });
     }
-}       
+}

@@ -25,29 +25,29 @@
     <!-- Features Section -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
 
-        <div class="bg-white shadow-md rounded-xl p-6 text-center">
+        <a href="/books" class="block hover:shadow-lg focus:ring-2 bg-white shadow-md rounded-xl p-6 text-center">
             <div class="text-4xl mb-4">📚</div>
             <h2 class="text-xl font-bold mb-3">Explore Books</h2>
             <p class="text-gray-600">
                 Browse our collection and discover books worth reading.
             </p>
-        </div>
+        </a>
 
-        <div class="bg-white shadow-md rounded-xl p-6 text-center">
+        <a href="/genres" class="block hover:shadow-lg focus:ring-2 bg-white shadow-md rounded-xl p-6 text-center">
             <div class="text-4xl mb-4">🏷️</div>
             <h2 class="text-xl font-bold mb-3">Discover Genres</h2>
             <p class="text-gray-600">
                 Find books based on your favorite genres and interests.
             </p>
-        </div>
+        </a>
 
-        <div class="bg-white shadow-md rounded-xl p-6 text-center">
+        <a href="/authors" class="block hover:shadow-lg focus:ring-2 bg-white shadow-md rounded-xl p-6 text-center">
             <div class="text-4xl mb-4">✍️</div>
             <h2 class="text-xl font-bold mb-3">Meet Authors</h2>
             <p class="text-gray-600">
                 Learn more about the authors behind your favorite books.
             </p>
-        </div>
+        </a>
 
     </section>
 

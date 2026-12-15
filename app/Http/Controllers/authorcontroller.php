@@ -3,13 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\authors;
+use Illuminate\View\View;
 
- class authorcontroller extends Controller
+class authorcontroller extends Controller
 {
-function index(){
-    $authors = authors::withCount('books')->get();
+    public function index(): View
+    {
+        $authors = authors::withCount('books')->get();
 
-    return view('authors', compact('authors'));
-}
-   
+        return view('authors', compact('authors'));
+    }
+
+    public function show(string $id): View
+    {
+        $author = authors::findOrFail($id);
+        $books = $author->books()->orderBy('id')->paginate(9);
+
+        return view('authors.show', compact('author', 'books'));
+    }
 }

@@ -4,15 +4,15 @@
     <x-slot:title>
         Books | BookShelf
     </x-slot:title>
-<a href="/books?available=1"
+<a href="{{ request()->boolean('available') ? '/books' : '/books?available=1' }}"
    class="inline-block mb-6 bg-green-100 text-green-700 px-4 py-2 rounded-lg">
-    Show available only
+    {{ request()->boolean('available') ? 'Show all books' : 'Show available only' }}
 </a>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 @forelse ($books as $book)
 
     <a href="/books/{{ $book->id }}">
-        <div class="bg-white shadow-md rounded-lg p-6">
+        <div class="h-full bg-white shadow-md rounded-lg p-6">
 
             <h2 class="text-xl font-bold mb-2">
                 {{ $book->title }}
@@ -31,13 +31,15 @@
             </div>
 
             <p class="font-semibold">
-                Price: {{ $book->price }} JD
+                Price: {{ number_format($book->price, 2) }} JD
             </p>
 
             @if (!$book->is_available)
                 <span class="inline-block bg-red-100 text-red-700 text-xs px-3 py-1 rounded-full mt-3">
                     Not available
                 </span>
+            @else
+                <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full mt-3">Available</span>
             @endif
 
         </div>
@@ -58,4 +60,3 @@
     </div>
 
 </x-layout>
-```
